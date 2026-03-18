@@ -63,7 +63,7 @@ export async function POST(request: Request) {
         </div>
       `,
       text: `
-NUEVA SOLICITUD BLACK LABEL
+NUEVA SOLICITUD WEB PARA ABOGADOS
 ==========================
 👤 Estudio/Abogado: ${nombre}
 📍 Ciudad: ${ciudad}

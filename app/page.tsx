@@ -300,14 +300,14 @@ export default function Home() {
 
     // --- A. PREPARAR MENSAJE DE WHATSAPP ---
     const mensajeWhatsApp = `
-*👋 Solicitud de Web Jurídica Black Label*
+*👋 Solicitud de Web Jurídica para Abogados*
 --------------------------------
 👤 *Estudio/Abogado:* ${formData.nombre}
 📍 *Ciudad:* ${formData.ciudad}
 📱 *Teléfono:* ${formData.telefono}
 ⚖️ *Especialidad:* ${formData.especialidad}
 --------------------------------
-_Interesado en el diseño Black Label de $120.000 ARS._
+_Interesado en el diseño de página web para abogados de $120.000 ARS._
   `.trim();
 
     const tuNumeroWhatsApp = "5491141461312";
