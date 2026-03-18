@@ -56,7 +56,7 @@ export async function POST(request: Request) {
           <!-- Footer -->
           <div style="padding-top: 20px; border-top: 1px solid #334155; text-align: center;">
             <p style="color: #64748b; font-size: 12px; margin: 0;">
-              Enviado desde Web para Abogados Black Label<br/>
+              Enviado desde Web para Abogados<br/>
               <a href="https://wa.me/5491141461312" style="color: #fbbf24; text-decoration: none;">Contactar por WhatsApp</a>
             </p>
           </div>
