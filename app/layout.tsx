@@ -16,9 +16,37 @@ const lato = Lato({
   variable: '--font-lato',
 })
 
+
+
 export const metadata: Metadata = {
-  title: "Web para Abogados",
-  description: "Diseñamos sitios web que transmiten autoridad, confianza y excelencia.",
+  title: "Web para Abogados | Diseño de páginas para estudios jurídicos",
+  description:
+    "Creamos páginas web profesionales para estudios jurídicos. Diseño moderno, optimización para Google y contacto directo por WhatsApp.",
+
+  keywords: [
+    "web para abogados",
+    "pagina web estudio juridico",
+    "diseño web abogados",
+    "web estudio jurídico argentina",
+    "pagina web para estudio juridico",
+  ],
+
+  authors: [{ name: "Web para Abogados" }],
+
+  openGraph: {
+    title: "Web para Abogados",
+    description:
+      "Creamos páginas web profesionales para estudios jurídicos en 48 horas.",
+    type: "website",
+    locale: "es_AR",
+    url: "https://webparaabogados.com.ar",
+    siteName: "Web para Abogados",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
