@@ -86,3 +86,52 @@ body {
     background: #475569; /* slate-600 */
   }
 }
+
+/* =========================================
+   TIPOGRAFÍA FLUIDA PREMIUM
+   ========================================= */
+@supports (font-size: clamp(1rem, 2vw, 2rem)) {
+  .text-fluid-price {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    line-height: 1;
+  }
+  
+  .text-fluid-heading {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.2;
+  }
+}
+
+/* =========================================
+   OPTIMIZACIONES MÓVILES
+   ========================================= */
+@media (max-width: 640px) {
+  /* Evitar zoom en inputs al hacer focus */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  
+  /* Mejorar tap targets */
+  button, a[role="button"], [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Suavizar scroll en iOS */
+  html {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* =========================================
+   PERFORMANCE MÓVIL
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

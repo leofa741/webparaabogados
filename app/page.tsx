@@ -677,137 +677,141 @@ _Interesado en el diseño Black Label de $120.000 ARS._
         </div>
       </section>
 
-      {/* 💰 PRICING - TARJETA DE LUJO */}
-      <section 
-        ref={pricingRef}
-        id="pricing-black-label"
-        className="py-32 px-6 relative overflow-hidden"
+  {/* 💰 PRICING - TARJETA DE LUJO (Mobile Perfect) */}
+<section 
+  ref={pricingRef}
+  id="pricing-black-label"
+  className="py-20 sm:py-24 md:py-32 px-4 sm:px-6 relative overflow-hidden"
+>
+  {/* Fondo con efecto de profundidad */}
+  <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-amber-950/5 to-slate-950" />
+  
+  <div className="relative max-w-4xl mx-auto">
+    <FadeInUp>
+      <div className="text-center mb-12 sm:mb-16 px-2">
+        <motion.span 
+          className="inline-block py-1.5 px-4 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-4 sm:mb-6"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          Inversión Exclusiva
+        </motion.span>
+        <motion.h2 
+          className="font-serif text-3xl sm:text-4xl md:text-5xl text-white mb-4 sm:mb-6 leading-tight"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          Inversión en su{" "}
+          <span className="text-amber-400 italic">legado digital</span>
+        </motion.h2>
+      </div>
+    </FadeInUp>
+    
+    <FadeInUp delay={0.2}>
+      <motion.div 
+        className="relative bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-amber-950/20 border border-amber-500/20 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 overflow-hidden mx-2 sm:mx-0"
+        initial={{ opacity: 0, scale: 0.98 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        whileHover={{ borderColor: "rgba(217, 119, 6, 0.4)" }}
+        transition={{ duration: 0.5 }}
       >
-        {/* Fondo con efecto de profundidad */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-amber-950/5 to-slate-950" />
+        {/* Borde animado con gradiente (desactivado en móvil para performance) */}
+        <motion.div 
+          className="hidden sm:block absolute inset-0 rounded-3xl"
+          animate={{ 
+            background: [
+              "linear-gradient(45deg, transparent, rgba(217,119,6,0.1), transparent)",
+              "linear-gradient(135deg, transparent, rgba(217,119,6,0.1), transparent)",
+              "linear-gradient(225deg, transparent, rgba(217,119,6,0.1), transparent)",
+              "linear-gradient(315deg, transparent, rgba(217,119,6,0.1), transparent)",
+              "linear-gradient(45deg, transparent, rgba(217,119,6,0.1), transparent)"
+            ]
+          }}
+          transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+        />
         
-        <div className="relative max-w-4xl mx-auto px-6">
-          <FadeInUp>
-            <div className="text-center mb-16">
-              <motion.span 
-                className="inline-block py-1 px-4 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold tracking-widest uppercase mb-6"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
-                Inversión Exclusiva
-              </motion.span>
-              <motion.h2 
-                className="font-serif text-4xl md:text-5xl text-white mb-6"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
-                Inversión en su <span className="text-amber-400 italic">legado digital</span>
-              </motion.h2>
-            </div>
-          </FadeInUp>
+        {/* Badge "Black Label" - Posicionamiento responsive */}
+        <div className="absolute -top-3 sm:-top-4 left-1/2 sm:left-auto sm:right-6 -translate-x-1/2 sm:translate-x-0 z-20">
+          <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 text-[10px] sm:text-xs font-bold tracking-wide whitespace-nowrap shadow-lg shadow-amber-900/30">
+            <Star className="w-3 h-3 flex-shrink-0" />
+            BLACK LABEL
+          </span>
+        </div>
+        
+        <div className="relative z-10">
+          <p className="text-slate-400 uppercase tracking-widest text-[10px] sm:text-sm mb-5 sm:mb-6 text-center font-medium">
+            Paquete Estudio Jurídico Premium
+          </p>
           
-          <FadeInUp delay={0.2}>
-            <motion.div 
-              className="relative bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-amber-950/20 border border-amber-500/20 rounded-3xl p-10 md:p-12 overflow-hidden"
-              initial={{ opacity: 0, scale: 0.95 }}
+          {/* Precio - Tipografía fluida con clamp */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mb-7 sm:mb-8">
+            <motion.span 
+              className="font-serif font-bold text-white"
+              style={{ 
+                fontSize: "clamp(2.5rem, 8vw, 4.5rem)",
+                lineHeight: "1"
+              }}
+              initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              whileHover={{ borderColor: "rgba(217, 119, 6, 0.4)" }}
-              transition={{ duration: 0.5 }}
+              transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
             >
-              {/* Borde animado con gradiente */}
-              <motion.div 
-                className="absolute inset-0 rounded-3xl"
-                animate={{ 
-                  background: [
-                    "linear-gradient(45deg, transparent, rgba(217,119,6,0.1), transparent)",
-                    "linear-gradient(135deg, transparent, rgba(217,119,6,0.1), transparent)",
-                    "linear-gradient(225deg, transparent, rgba(217,119,6,0.1), transparent)",
-                    "linear-gradient(315deg, transparent, rgba(217,119,6,0.1), transparent)",
-                    "linear-gradient(45deg, transparent, rgba(217,119,6,0.1), transparent)"
-                  ]
-                }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              />
-              
-              {/* Badge "Más Popular" */}
-              <div className="absolute -top-4 right-8">
-                <br/>
-                
-                <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 text-xs font-bold tracking-wide">
-                  <Star className="w-3 h-3" />
-                  WEB PARA ABOGADOS
-                </span>
-              </div>
-              
-              <div className="relative z-10">
-                <p className="text-slate-400 uppercase tracking-widest text-sm mb-6 text-center">
-                  Paquete Estudio Jurídico Premium
-                </p>
-                
-                {/* Precio */}
-                <div className="flex items-baseline justify-center gap-3 mb-8">
-                  <motion.span 
-                    className="text-6xl md:text-7xl font-serif font-bold text-white"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3, type: "spring" }}
-                  >
-                    $120.000
-                  </motion.span>
-                  <span className="text-slate-500 text-lg">/ pago único</span>
-                </div>
+              $120.000
+            </motion.span>
+            <span className="text-slate-500 text-sm sm:text-lg font-medium">/ pago único</span>
+          </div>
 
-                {/* Features */}
-                <ul className="text-left space-y-4 max-w-md mx-auto mb-10">
-                  {[
-                    "Diseño Web 100% a Medida (Cero plantillas)",
-                    "Integración Premium con WhatsApp Business",
-                    "Sección de Áreas de Práctica con SEO",
-                    "Optimización para Google Maps & Local Pack",
-                    "Entrega Express en 48 Horas Hábiles",
-                    "Soporte Prioritario Post-Entrega"
-                  ].map((feature, i) => (
-                    <motion.li 
-                      key={i} 
-                      className="flex items-center gap-4 text-slate-300"
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.4 + i * 0.1 }}
-                    >
-                      <motion.div 
-                        className="flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center"
-                        whileHover={{ scale: 1.2, rotate: 15 }}
-                      >
-                        <Check className="w-4 h-4 text-slate-950" />
-                      </motion.div>
-                      <span>{feature}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-
-                {/* CTA */}
-                <MagneticButton
-                  href="#contacto-black-label"
-                  className="group w-full bg-white text-slate-950 font-bold py-5 rounded-xl hover:bg-slate-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-xl shadow-black/20"
+          {/* Features - Optimizado para móvil */}
+          <ul className="text-left space-y-3.5 sm:space-y-4 max-w-md mx-auto mb-8 sm:mb-10 px-1">
+            {[
+              "Diseño Web 100% a Medida (Cero plantillas)",
+              "Integración Premium con WhatsApp Business",
+              "Sección de Áreas de Práctica con SEO",
+              "Optimización para Google Maps & Local Pack",
+              "Entrega Express en 48 Horas Hábiles",
+              "Soporte Prioritario Post-Entrega"
+            ].map((feature, i) => (
+              <motion.li 
+                key={i} 
+                className="flex items-start sm:items-center gap-3 sm:gap-4 text-slate-300 text-sm sm:text-base"
+                initial={{ opacity: 0, x: -15 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4 + i * 0.08 }}
+              >
+                <motion.div 
+                  className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center mt-0.5 sm:mt-0"
+                  whileHover={{ scale: 1.2, rotate: 15 }}
+                  whileTap={{ scale: 0.9 }}
                 >
-                  Reservar mi Diseño
-                  <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-                </MagneticButton>
-                
-                <p className="mt-6 text-xs text-center text-slate-500">
-                  <ShieldCheck className="w-3 h-3 inline mr-1" />
-                  Garantía de satisfacción o reembolso del 100%
-                </p>
-              </div>
-            </motion.div>
-          </FadeInUp>
+                  <Check className="w-3 h-3 sm:w-4 sm:h-4 text-slate-950" />
+                </motion.div>
+                <span className="leading-snug sm:leading-normal">{feature}</span>
+              </motion.li>
+            ))}
+          </ul>
+
+          {/* CTA - Área de toque optimizada para móvil */}
+          <MagneticButton
+            href="#contacto-black-label"
+            className="group w-full bg-white text-slate-950 font-bold py-4 sm:py-5 rounded-xl hover:bg-slate-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-xl shadow-black/20 min-h-[52px] sm:min-h-[60px] active:scale-[0.98]"
+          >
+            <span className="text-sm sm:text-base">Reservar mi Diseño</span>
+            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1" />
+          </MagneticButton>
+          
+          <p className="mt-5 sm:mt-6 text-[10px] sm:text-xs text-center text-slate-500 leading-relaxed">
+            <ShieldCheck className="w-3 h-3 inline mr-1 flex-shrink-0" />
+            Garantía de satisfacción o reembolso del 100%
+          </p>
         </div>
-      </section>
+      </motion.div>
+    </FadeInUp>
+  </div>
+</section>
 
       {/* 📝 FORMULARIO - EXPERIENCIA DE CONCIERGE */}
       <section 
