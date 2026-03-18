@@ -78,8 +78,8 @@ const PremiumToast: React.FC<ToastProps> = ({ message, type, onClose }) => {
         {/* Línea decorativa lateral con gradiente animado */}
         <motion.div
           className={`w-1 self-stretch rounded-full ${type === 'success' ? 'bg-gradient-to-b from-amber-400 to-amber-600' :
-              type === 'error' ? 'bg-gradient-to-b from-red-400 to-red-600' :
-                'bg-gradient-to-b from-blue-400 to-blue-600'
+            type === 'error' ? 'bg-gradient-to-b from-red-400 to-red-600' :
+              'bg-gradient-to-b from-blue-400 to-blue-600'
             }`}
           initial={{ height: 0 }}
           animate={{ height: "100%" }}
@@ -359,7 +359,7 @@ _Interesado en el diseño Black Label de $120.000 ARS._
   const { ref: pricingRef } = useSectionTracker({ sectionId: 'pricing-black-label', sectionName: 'pricing-black-label', minReadTime: 2000 });
   const { ref: contactoRef } = useSectionTracker({ sectionId: 'contacto-black-label', sectionName: 'contacto-black-label', minReadTime: 2000 });
 
-  
+
 
   return (
     <main className="min-h-screen bg-slate-950 font-sans text-slate-300 selection:bg-amber-600/30 selection:text-amber-100 overflow-x-hidden">
@@ -870,6 +870,7 @@ _Interesado en el diseño Black Label de $120.000 ARS._
               </div>
 
               <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-4 sm:gap-6">
+
                 {[
                   { name: 'nombre', label: 'Nombre del Estudio / Abogado', placeholder: 'Ej. Estudio Rodríguez & Asociados', type: 'text', grid: 'full' },
                   { name: 'ciudad', label: 'Ciudad', placeholder: 'Ej. Buenos Aires', type: 'text', grid: 'half' },
@@ -877,81 +878,84 @@ _Interesado en el diseño Black Label de $120.000 ARS._
                   { name: 'especialidad', label: 'Especialidad Principal', placeholder: 'Ej. Derecho Civil, Penal...', type: 'text', grid: 'full' }
                 ].map((field, idx) => (
                   <FadeInUp key={field.name} delay={0.3 + idx * 0.1}>
-                    <div className={field.grid === 'half' ? 'grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4' : 'space-y-2'}>
-                      {/* Campo nombre (full width) */}
-                      {field.grid === 'full' && (
+
+                    {/* CASO 1: Campos de media columna (ciudad + teléfono juntos) */}
+                    {field.grid === 'half' && field.name === 'ciudad' && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                        {/* Ciudad */}
                         <div className="space-y-2">
                           <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
-                            {field.label}
+                            Ciudad
                           </label>
                           <input
-                            type={field.type}
-                            name={field.name}
+                            type="text"
+                            name="ciudad"
                             required
-                            value={formData[field.name as keyof typeof formData]}
+                            value={formData.ciudad}
                             onChange={handleChange}
                             className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
-                            placeholder={field.placeholder}
-                            style={{ fontSize: '16px' }} // Previene zoom en iOS
-                          />
-                        </div>
-                      )}
-
-                      {/* Campos mitad (ciudad y teléfono) */}
-                      {field.grid === 'half' && field.name === 'ciudad' && (
-                        <>
-                          <div className="space-y-2">
-                            <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
-                              Ciudad
-                            </label>
-                            <input
-                              type="text"
-                              name="ciudad"
-                              required
-                              value={formData.ciudad}
-                              onChange={handleChange}
-                              className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
-                              placeholder="Ej. Buenos Aires"
-                              style={{ fontSize: '16px' }}
-                            />
-                          </div>
-                          <div className="space-y-2">
-                            <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
-                              Teléfono
-                            </label>
-                            <input
-                              type="tel"
-                              name="telefono"
-                              required
-                              value={formData.telefono}
-                              onChange={handleChange}
-                              className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
-                              placeholder="+54 9 11..."
-                              style={{ fontSize: '16px' }}
-                            />
-                          </div>
-                        </>
-                      )}
-
-                      {/* Campo especialidad (full width) */}
-                      {field.grid === 'full' && field.name === 'especialidad' && (
-                        <div className="space-y-2">
-                          <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
-                            {field.label}
-                          </label>
-                          <input
-                            type={field.type}
-                            name="especialidad"
-                            required
-                            value={formData.especialidad}
-                            onChange={handleChange}
-                            className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
-                            placeholder="Ej. Derecho Civil, Penal..."
+                            placeholder="Ej. Buenos Aires"
                             style={{ fontSize: '16px' }}
                           />
                         </div>
-                      )}
-                    </div>
+
+                        {/* Teléfono */}
+                        <div className="space-y-2">
+                          <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
+                            Teléfono
+                          </label>
+                          <input
+                            type="tel"
+                            name="telefono"
+                            required
+                            value={formData.telefono}
+                            onChange={handleChange}
+                            className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
+                            placeholder="+54 9 11..."
+                            style={{ fontSize: '16px' }}
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {/* CASO 2: Campo nombre (full width) - SOLO si es nombre */}
+                    {field.grid === 'full' && field.name === 'nombre' && (
+                      <div className="space-y-2">
+                        <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
+                          {field.label}
+                        </label>
+                        <input
+                          type={field.type}
+                          name={field.name}
+                          required
+                          value={formData[field.name as keyof typeof formData]}
+                          onChange={handleChange}
+                          className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
+                          placeholder={field.placeholder}
+                          style={{ fontSize: '16px' }}
+                        />
+                      </div>
+                    )}
+
+                    {/* CASO 3: Campo especialidad (full width) - SOLO si es especialidad */}
+                    {field.grid === 'full' && field.name === 'especialidad' && (
+                      <div className="space-y-2">
+                        <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
+                          {field.label}
+                        </label>
+                        <input
+                          type={field.type}
+                          name={field.name}
+                          required
+                          value={formData[field.name as keyof typeof formData]}
+                          onChange={handleChange}
+                          className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
+                          placeholder={field.placeholder}
+                          style={{ fontSize: '16px' }}
+                        />
+                      </div>
+                    )}
+
                   </FadeInUp>
                 ))}
 
