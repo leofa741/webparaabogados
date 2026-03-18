@@ -22,15 +22,15 @@ const PremiumToast: React.FC<ToastProps> = ({ message, type, onClose }) => {
 
   const variants = {
     hidden: { opacity: 0, x: 200, scale: 0.9 },
-    visible: { 
-      opacity: 1, 
-      x: 0, 
+    visible: {
+      opacity: 1,
+      x: 0,
       scale: 1,
       transition: { type: "spring" as const, stiffness: 300, damping: 25 }
     },
-    exit: { 
-      opacity: 0, 
-      x: 200, 
+    exit: {
+      opacity: 0,
+      x: 200,
       scale: 0.9,
       transition: { duration: 0.2 }
     }
@@ -62,11 +62,10 @@ const PremiumToast: React.FC<ToastProps> = ({ message, type, onClose }) => {
         `}
       >
         {/* Borde animado */}
-        <motion.div 
-          className={`absolute inset-0 rounded-lg border ${
-            type === 'success' ? 'border-amber-500/30' : type === 'error' ? 'border-red-500/30' : 'border-blue-500/30'
-          }`}
-          animate={{ 
+        <motion.div
+          className={`absolute inset-0 rounded-lg border ${type === 'success' ? 'border-amber-500/30' : type === 'error' ? 'border-red-500/30' : 'border-blue-500/30'
+            }`}
+          animate={{
             boxShadow: [
               "0 0 0 0 rgba(217, 119, 6, 0)",
               "0 0 0 2px rgba(217, 119, 6, 0.1)",
@@ -75,21 +74,20 @@ const PremiumToast: React.FC<ToastProps> = ({ message, type, onClose }) => {
           }}
           transition={{ duration: 2, repeat: Infinity }}
         />
-        
+
         {/* Línea decorativa lateral con gradiente animado */}
-        <motion.div 
-          className={`w-1 self-stretch rounded-full ${
-            type === 'success' ? 'bg-gradient-to-b from-amber-400 to-amber-600' : 
-            type === 'error' ? 'bg-gradient-to-b from-red-400 to-red-600' : 
-            'bg-gradient-to-b from-blue-400 to-blue-600'
-          }`}
+        <motion.div
+          className={`w-1 self-stretch rounded-full ${type === 'success' ? 'bg-gradient-to-b from-amber-400 to-amber-600' :
+              type === 'error' ? 'bg-gradient-to-b from-red-400 to-red-600' :
+                'bg-gradient-to-b from-blue-400 to-blue-600'
+            }`}
           initial={{ height: 0 }}
           animate={{ height: "100%" }}
           transition={{ duration: 0.4, ease: "easeOut" }}
         />
-        
+
         <div className="flex-1 relative z-10">
-          <motion.div 
+          <motion.div
             className="flex items-center gap-2 mb-2"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -100,7 +98,7 @@ const PremiumToast: React.FC<ToastProps> = ({ message, type, onClose }) => {
               {type === 'success' ? 'Confirmado' : type === 'error' ? 'Atención' : 'Información'}
             </span>
           </motion.div>
-          <motion.p 
+          <motion.p
             className="text-slate-200 text-sm leading-relaxed"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -109,8 +107,8 @@ const PremiumToast: React.FC<ToastProps> = ({ message, type, onClose }) => {
             {message}
           </motion.p>
         </div>
-        
-        <motion.button 
+
+        <motion.button
           onClick={onClose}
           className="text-slate-400 hover:text-white transition-colors p-1 relative z-10"
           whileHover={{ scale: 1.1, rotate: 90 }}
@@ -132,7 +130,7 @@ const GoldParticles = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    
+
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -150,7 +148,7 @@ const GoldParticles = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
-    
+
     resize();
     window.addEventListener('resize', resize);
 
@@ -168,32 +166,32 @@ const GoldParticles = () => {
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       particles.forEach(p => {
         p.x += p.speedX;
         p.y += p.speedY;
-        
+
         // Rebote en bordes
         if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
         if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
-        
+
         // Dibujar partícula con glow
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(217, 119, 6, ${p.opacity})`;
         ctx.fill();
-        
+
         // Glow effect
         ctx.shadowBlur = 15;
         ctx.shadowColor = 'rgba(217, 119, 6, 0.5)';
       });
-      
+
       ctx.shadowBlur = 0;
       animationFrameId = requestAnimationFrame(animate);
     };
-    
+
     animate();
-    
+
     return () => {
       window.removeEventListener('resize', resize);
       cancelAnimationFrame(animationFrameId);
@@ -201,8 +199,8 @@ const GoldParticles = () => {
   }, []);
 
   return (
-    <canvas 
-      ref={canvasRef} 
+    <canvas
+      ref={canvasRef}
       className="fixed inset-0 pointer-events-none z-0 opacity-40"
       style={{ background: 'transparent' }}
     />
@@ -224,7 +222,7 @@ const MagneticButton: React.FC<{
     const { clientX, clientY } = e;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
-    
+
     const { left, top, width, height } = rect;
     const x = (clientX - (left + width / 2)) * 0.3;
     const y = (clientY - (top + height / 2)) * 0.3;
@@ -253,10 +251,10 @@ const MagneticButton: React.FC<{
 // ==========================================
 // 🎬 ANIMACIONES DE REVELADO AL SCROLL
 // ==========================================
-const FadeInUp: React.FC<{ children: React.ReactNode; delay?: number; className?: string }> = ({ 
-  children, 
-  delay = 0, 
-  className = '' 
+const FadeInUp: React.FC<{ children: React.ReactNode; delay?: number; className?: string }> = ({
+  children,
+  delay = 0,
+  className = ''
 }) => (
   <motion.div
     initial={{ opacity: 0, y: 40 }}
@@ -279,11 +277,11 @@ export default function Home() {
     telefono: '',
     especialidad: ''
   });
-  
+
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{ message: string, type: 'success' | 'error' | 'info' } | null>(null);
   const { scrollYProgress } = useScroll();
-  
+
   // Efecto parallax en el hero
   const heroY = useTransform(scrollYProgress, [0, 0.2], [0, -50]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
@@ -297,11 +295,11 @@ export default function Home() {
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
-  setLoading(true);
+    e.preventDefault();
+    setLoading(true);
 
-  // --- A. PREPARAR MENSAJE DE WHATSAPP ---
-  const mensajeWhatsApp = `
+    // --- A. PREPARAR MENSAJE DE WHATSAPP ---
+    const mensajeWhatsApp = `
 *👋 Solicitud de Web Jurídica Black Label*
 --------------------------------
 👤 *Estudio/Abogado:* ${formData.nombre}
@@ -312,48 +310,48 @@ export default function Home() {
 _Interesado en el diseño Black Label de $120.000 ARS._
   `.trim();
 
-  const tuNumeroWhatsApp = "5491141461312";
-  const urlWhatsApp = `https://wa.me/${tuNumeroWhatsApp}?text=${encodeURIComponent(mensajeWhatsApp)}`;
+    const tuNumeroWhatsApp = "5491141461312";
+    const urlWhatsApp = `https://wa.me/${tuNumeroWhatsApp}?text=${encodeURIComponent(mensajeWhatsApp)}`;
 
-  try {
-    // --- B. ENVIAR EMAIL VIA API ROUTE (SEGURO) ---
-    const response = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData),
-    });
+    try {
+      // --- B. ENVIAR EMAIL VIA API ROUTE (SEGURO) ---
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
 
-    const result = await response.json();
+      const result = await response.json();
 
-    if (!response.ok) {
-      throw new Error(result.message || 'Error al enviar email');
+      if (!response.ok) {
+        throw new Error(result.message || 'Error al enviar email');
+      }
+
+      // --- C. ABRIR WHATSAPP ---
+      window.open(urlWhatsApp, '_blank');
+
+      // Resetear formulario y mostrar éxito
+      setFormData({ nombre: '', ciudad: '', telefono: '', especialidad: '' });
+
+      showToast(
+        "Su solicitud ha sido procesada con éxito. Hemos iniciado la conversación en WhatsApp y enviado los detalles a nuestro equipo.",
+        'success'
+      );
+
+    } catch (error) {
+      console.error("Error:", error);
+
+      // Fallback: al menos abrir WhatsApp aunque falle el email
+      window.open(urlWhatsApp, '_blank');
+
+      showToast(
+        "Hemos redirigido a WhatsApp para asegurar su consulta. Nuestro equipo de élite le asistirá inmediatamente.",
+        'info'
+      );
+    } finally {
+      setLoading(false);
     }
-
-    // --- C. ABRIR WHATSAPP ---
-    window.open(urlWhatsApp, '_blank');
-
-    // Resetear formulario y mostrar éxito
-    setFormData({ nombre: '', ciudad: '', telefono: '', especialidad: '' });
-    
-    showToast(
-      "Su solicitud ha sido procesada con éxito. Hemos iniciado la conversación en WhatsApp y enviado los detalles a nuestro equipo.",
-      'success'
-    );
-
-  } catch (error) {
-    console.error("Error:", error);
-    
-    // Fallback: al menos abrir WhatsApp aunque falle el email
-    window.open(urlWhatsApp, '_blank');
-    
-    showToast(
-      "Hemos redirigido a WhatsApp para asegurar su consulta. Nuestro equipo de élite le asistirá inmediatamente.",
-      'info'
-    );
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   // Trackers de sección
   const { ref: heroRef } = useSectionTracker({ sectionId: 'hero-black-label', sectionName: 'hero-black-label', minReadTime: 2000 });
@@ -361,14 +359,16 @@ _Interesado en el diseño Black Label de $120.000 ARS._
   const { ref: pricingRef } = useSectionTracker({ sectionId: 'pricing-black-label', sectionName: 'pricing-black-label', minReadTime: 2000 });
   const { ref: contactoRef } = useSectionTracker({ sectionId: 'contacto-black-label', sectionName: 'contacto-black-label', minReadTime: 2000 });
 
+  
+
   return (
     <main className="min-h-screen bg-slate-950 font-sans text-slate-300 selection:bg-amber-600/30 selection:text-amber-100 overflow-x-hidden">
-      
+
       {/* 🌌 FONDO DE PARTÍCULAS DORADAS */}
       <GoldParticles />
-      
+
       {/* 📊 BARRA DE PROGRESO DE SCROLL */}
-      <motion.div 
+      <motion.div
         className="fixed top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 z-[60] origin-left"
         style={{ scaleX: scrollYProgress }}
       />
@@ -376,16 +376,16 @@ _Interesado en el diseño Black Label de $120.000 ARS._
       {/* 🍞 TOAST CONTAINER */}
       <AnimatePresence>
         {toast && (
-          <PremiumToast 
-            message={toast.message} 
-            type={toast.type} 
-            onClose={() => setToast(null)} 
+          <PremiumToast
+            message={toast.message}
+            type={toast.type}
+            onClose={() => setToast(null)}
           />
         )}
       </AnimatePresence>
 
       {/* 🧭 NAV ULTRA PREMIUM */}
-      <motion.nav 
+      <motion.nav
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         initial={{ y: -100 }}
         animate={{ y: 0 }}
@@ -395,27 +395,27 @@ _Interesado en el diseño Black Label de $120.000 ARS._
         <div className="relative mx-4 mt-4 rounded-2xl border border-white/10 bg-slate-950/60 backdrop-blur-2xl shadow-2xl shadow-black/40">
           {/* Borde superior con gradiente animado */}
           <div className="absolute -inset-px rounded-2xl bg-gradient-to-r from-transparent via-amber-500/20 to-transparent opacity-50" />
-          
+
           <div className="relative max-w-7xl mx-auto px-6 py-4">
             <div className="flex justify-between items-center">
-              
+
               {/* LOGO CON EFECTO HOVER */}
-              <motion.a 
-                href="#" 
+              <motion.a
+                href="#"
                 className="group flex items-center gap-3"
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 400 }}
               >
                 <div className="relative">
-                  <img 
-                    src="logo-removebg-preview.png" 
-                    alt="Logo Black Label" 
-                    className="w-16 h-auto object-contain transition-transform duration-700 group-hover:scale-110 drop-shadow-2xl" 
+                  <img
+                    src="logo-removebg-preview.png"
+                    alt="Logo Black Label"
+                    className="w-16 h-auto object-contain transition-transform duration-700 group-hover:scale-110 drop-shadow-2xl"
                   />
                   {/* Glow dorado pulsante */}
-                  <motion.div 
+                  <motion.div
                     className="absolute inset-0 bg-amber-500/30 blur-2xl rounded-full -z-10"
-                    animate={{ 
+                    animate={{
                       scale: [1, 1.2, 1],
                       opacity: [0.3, 0.6, 0.3]
                     }}
@@ -423,12 +423,12 @@ _Interesado en el diseño Black Label de $120.000 ARS._
                   />
                 </div>
                 <span className="hidden md:block font-serif text-lg font-bold tracking-tight text-white">
-                WEB<span className="text-amber-400">ABOGADOS</span>
+                  WEB<span className="text-amber-400">ABOGADOS</span>
                 </span>
               </motion.a>
 
               {/* CTA MAGNÉTICO */}
-              <MagneticButton 
+              <MagneticButton
                 href="https://wa.me/5491141461312"
                 className="group relative px-7 py-3 rounded-xl border border-amber-500/30 text-amber-300 font-medium text-sm tracking-wide hover:text-white transition-all duration-500"
               >
@@ -437,7 +437,7 @@ _Interesado en el diseño Black Label de $120.000 ARS._
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
                 {/* Efecto hover: gradiente animado */}
-                <motion.span 
+                <motion.span
                   className="absolute inset-0 rounded-xl bg-gradient-to-r from-amber-600/20 via-amber-500/10 to-transparent opacity-0"
                   whileHover={{ opacity: 1 }}
                   transition={{ duration: 0.3 }}
@@ -450,15 +450,15 @@ _Interesado en el diseño Black Label de $120.000 ARS._
       </motion.nav>
 
       {/* 🎬 HERO CINEMÁTICO */}
-      <motion.section 
+      <motion.section
         ref={heroRef}
         id="hero-black-label"
         className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24"
       >
         {/* Fondo con gradiente animado */}
-        <motion.div 
+        <motion.div
           className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950/20"
-          animate={{ 
+          animate={{
             background: [
               "radial-gradient(ellipse at top, rgba(217,119,6,0.1) 0%, transparent 50%), radial-gradient(ellipse at bottom, rgba(217,119,6,0.05) 0%, transparent 50%)",
               "radial-gradient(ellipse at bottom, rgba(217,119,6,0.1) 0%, transparent 50%), radial-gradient(ellipse at top, rgba(217,119,6,0.05) 0%, transparent 50%)",
@@ -467,19 +467,19 @@ _Interesado en el diseño Black Label de $120.000 ARS._
           }}
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         />
-        
+
         {/* Visit Tracker */}
         <VisitTracker pageName="home-web-para-abogados" />
 
-        <motion.div 
+        <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
           className="relative max-w-5xl mx-auto px-6 text-center z-10"
         >
           {/* Badge premium */}
           <FadeInUp delay={0.1}>
-            <br/>
-            <br/>
-            <motion.span 
+            <br />
+            <br />
+            <motion.span
               className="inline-flex items-center gap-2 py-2 px-5 rounded-full bg-gradient-to-r from-amber-500/10 to-amber-600/10 border border-amber-500/30 text-amber-400 text-xs font-bold tracking-widest uppercase mb-8"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -487,22 +487,22 @@ _Interesado en el diseño Black Label de $120.000 ARS._
             >
               <Star className="w-3 h-3" />
               WEB PARA ABOGADOS
-            
+
             </motion.span>
           </FadeInUp>
-          
+
           {/* Título principal con animación de texto */}
           <FadeInUp delay={0.2}>
-            <motion.h1 
+            <motion.h1
               className="font-serif text-5xl md:text-7xl lg:text-8xl font-medium leading-none mb-10 text-white"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
               La excelencia digital <br />
-              <motion.span 
+              <motion.span
                 className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 italic"
-                animate={{ 
+                animate={{
                   backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"]
                 }}
                 transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
@@ -512,25 +512,25 @@ _Interesado en el diseño Black Label de $120.000 ARS._
               </motion.span>
             </motion.h1>
           </FadeInUp>
-          
+
           {/* Subtítulo */}
           <FadeInUp delay={0.3}>
-            <motion.p 
+            <motion.p
               className="text-lg md:text-xl text-slate-400 mb-12 max-w-3xl mx-auto font-light leading-relaxed"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.6 }}
             >
-              Diseñamos experiencias web que transmiten <span className="text-amber-400/90 font-normal">autoridad inquebrantable</span>, 
-              <span className="text-amber-400/90 font-normal"> confianza absoluta</span> y 
-              <span className="text-amber-400/90 font-normal"> excelencia sin compromisos</span>. 
+              Diseñamos experiencias web que transmiten <span className="text-amber-400/90 font-normal">autoridad inquebrantable</span>,
+              <span className="text-amber-400/90 font-normal"> confianza absoluta</span> y
+              <span className="text-amber-400/90 font-normal"> excelencia sin compromisos</span>.
               Posicione su estudio entre la élite jurídica en 48 horas.
             </motion.p>
           </FadeInUp>
-          
+
           {/* CTA Principal */}
           <FadeInUp delay={0.4}>
-            <motion.div 
+            <motion.div
               className="flex flex-col md:flex-row gap-5 justify-center items-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -543,9 +543,9 @@ _Interesado en el diseño Black Label de $120.000 ARS._
                 Iniciar Proceso para tu web
                 <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
               </MagneticButton>
-              
+
               {/* Badge de confianza */}
-              <motion.div 
+              <motion.div
                 className="flex items-center gap-2 text-slate-500 text-sm"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -559,7 +559,7 @@ _Interesado en el diseño Black Label de $120.000 ARS._
         </motion.div>
 
         {/* Indicador de scroll */}
-        <motion.div 
+        <motion.div
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500"
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
@@ -570,7 +570,7 @@ _Interesado en el diseño Black Label de $120.000 ARS._
       </motion.section>
 
       {/* 💎 BENEFICIOS - GRID DE LUJO */}
-      <section 
+      <section
         ref={beneficiosRef}
         id="beneficios-black-label"
         className="py-32 px-6 relative"
@@ -578,11 +578,11 @@ _Interesado en el diseño Black Label de $120.000 ARS._
         {/* Fondo con patrón sutil */}
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(217,119,6,0.03)_1px,transparent_0)] bg-[length:40px_40px]" />
-        
+
         <div className="relative max-w-7xl mx-auto">
           <FadeInUp>
             <div className="text-center mb-20">
-              <motion.span 
+              <motion.span
                 className="inline-block py-1 px-4 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold tracking-widest uppercase mb-6"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -590,7 +590,7 @@ _Interesado en el diseño Black Label de $120.000 ARS._
               >
                 Diferenciales para tu web
               </motion.span>
-              <motion.h2 
+              <motion.h2
                 className="font-serif text-4xl md:text-5xl text-white mb-6"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -599,14 +599,14 @@ _Interesado en el diseño Black Label de $120.000 ARS._
               >
                 Excelencia en cada <span className="text-amber-400 italic">detalle</span>
               </motion.h2>
-              <motion.p 
+              <motion.p
                 className="text-slate-400 max-w-2xl mx-auto text-lg"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
               >
-                Su imagen es su activo más valioso. No permita que una presencia digital amateur 
+                Su imagen es su activo más valioso. No permita que una presencia digital amateur
                 comprometa la percepción de excelencia que sus clientes esperan.
               </motion.p>
             </div>
@@ -634,23 +634,23 @@ _Interesado en el diseño Black Label de $120.000 ARS._
               }
             ].map((item, idx) => (
               <FadeInUp key={idx} delay={idx * 0.15}>
-                <motion.div 
+                <motion.div
                   className="group relative bg-gradient-to-br from-slate-900/80 to-slate-950/80 p-8 rounded-2xl border border-white/5 hover:border-amber-500/30 transition-all duration-500 overflow-hidden"
                   whileHover={{ y: -5 }}
                 >
                   {/* Efecto hover: glow sutil */}
-                  <motion.div 
+                  <motion.div
                     className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                   />
-                  
+
                   {/* Icono con animación */}
-                  <motion.div 
+                  <motion.div
                     className="relative mb-7 w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-600/10 flex items-center justify-center border border-amber-500/20 group-hover:border-amber-500/40 transition-colors"
                     whileHover={{ scale: 1.1, rotate: 2 }}
                   >
-                    <motion.div 
+                    <motion.div
                       className="text-amber-400"
-                      animate={{ 
+                      animate={{
                         scale: [1, 1.1, 1],
                         opacity: [1, 0.8, 1]
                       }}
@@ -659,12 +659,12 @@ _Interesado en el diseño Black Label de $120.000 ARS._
                       {item.icon}
                     </motion.div>
                   </motion.div>
-                  
+
                   <h3 className="font-serif text-xl font-bold text-white mb-3 group-hover:text-amber-300 transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-slate-400 leading-relaxed mb-5">{item.desc}</p>
-                  
+
                   {/* Badge estadístico */}
                   <div className="inline-flex items-center gap-2 py-2 px-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
                     <TrendingUp className="w-4 h-4 text-amber-400" />
@@ -677,185 +677,189 @@ _Interesado en el diseño Black Label de $120.000 ARS._
         </div>
       </section>
 
-  {/* 💰 PRICING - TARJETA DE LUJO (Mobile Perfect) */}
-<section 
-  ref={pricingRef}
-  id="pricing-black-label"
-  className="py-20 sm:py-24 md:py-32 px-4 sm:px-6 relative overflow-hidden"
->
-  {/* Fondo con efecto de profundidad */}
-  <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-amber-950/5 to-slate-950" />
-  
-  <div className="relative max-w-4xl mx-auto">
-    <FadeInUp>
-      <div className="text-center mb-12 sm:mb-16 px-2">
-        <motion.span 
-          className="inline-block py-1.5 px-4 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-4 sm:mb-6"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          Inversión Exclusiva
-        </motion.span>
-        <motion.h2 
-          className="font-serif text-3xl sm:text-4xl md:text-5xl text-white mb-4 sm:mb-6 leading-tight"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          Inversión en su{" "}
-          <span className="text-amber-400 italic">legado digital</span>
-        </motion.h2>
-      </div>
-    </FadeInUp>
-    
-    <FadeInUp delay={0.2}>
-      <motion.div 
-        className="relative bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-amber-950/20 border border-amber-500/20 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 overflow-hidden mx-2 sm:mx-0"
-        initial={{ opacity: 0, scale: 0.98 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        whileHover={{ borderColor: "rgba(217, 119, 6, 0.4)" }}
-        transition={{ duration: 0.5 }}
+      {/* 💰 PRICING - TARJETA DE LUJO (Mobile Perfect) */}
+      <section
+        ref={pricingRef}
+        id="pricing-black-label"
+        className="py-20 sm:py-24 md:py-32 px-4 sm:px-6 relative overflow-hidden"
       >
-        {/* Borde animado con gradiente (desactivado en móvil para performance) */}
-        <motion.div 
-          className="hidden sm:block absolute inset-0 rounded-3xl"
-          animate={{ 
-            background: [
-              "linear-gradient(45deg, transparent, rgba(217,119,6,0.1), transparent)",
-              "linear-gradient(135deg, transparent, rgba(217,119,6,0.1), transparent)",
-              "linear-gradient(225deg, transparent, rgba(217,119,6,0.1), transparent)",
-              "linear-gradient(315deg, transparent, rgba(217,119,6,0.1), transparent)",
-              "linear-gradient(45deg, transparent, rgba(217,119,6,0.1), transparent)"
-            ]
-          }}
-          transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-        />
-        
-        {/* Badge "Black Label" - Posicionamiento responsive */}
-        <div className="absolute -top-3 sm:-top-4 left-1/2 sm:left-auto sm:right-6 -translate-x-1/2 sm:translate-x-0 z-20">
-          <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 text-[10px] sm:text-xs font-bold tracking-wide whitespace-nowrap shadow-lg shadow-amber-900/30">
-            <Star className="w-3 h-3 flex-shrink-0" />
-            BLACK LABEL
-          </span>
-        </div>
-        
-        <div className="relative z-10">
-          <p className="text-slate-400 uppercase tracking-widest text-[10px] sm:text-sm mb-5 sm:mb-6 text-center font-medium">
-            Paquete Estudio Jurídico Premium
-          </p>
-          
-          {/* Precio - Tipografía fluida con clamp */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mb-7 sm:mb-8">
-            <motion.span 
-              className="font-serif font-bold text-white"
-              style={{ 
-                fontSize: "clamp(2.5rem, 8vw, 4.5rem)",
-                lineHeight: "1"
-              }}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
-            >
-              $120.000
-            </motion.span>
-            <span className="text-slate-500 text-sm sm:text-lg font-medium">/ pago único</span>
-          </div>
+        {/* Fondo con efecto de profundidad */}
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-amber-950/5 to-slate-950" />
 
-          {/* Features - Optimizado para móvil */}
-          <ul className="text-left space-y-3.5 sm:space-y-4 max-w-md mx-auto mb-8 sm:mb-10 px-1">
-            {[
-              "Diseño Web 100% a Medida (Cero plantillas)",
-              "Integración Premium con WhatsApp Business",
-              "Sección de Áreas de Práctica con SEO",
-              "Optimización para Google Maps & Local Pack",
-              "Entrega Express en 48 Horas Hábiles",
-              "Soporte Prioritario Post-Entrega"
-            ].map((feature, i) => (
-              <motion.li 
-                key={i} 
-                className="flex items-start sm:items-center gap-3 sm:gap-4 text-slate-300 text-sm sm:text-base"
-                initial={{ opacity: 0, x: -15 }}
-                whileInView={{ opacity: 1, x: 0 }}
+        <div className="relative max-w-4xl mx-auto">
+          <FadeInUp>
+            <div className="text-center mb-12 sm:mb-16 px-2">
+              <motion.span
+                className="inline-block py-1.5 px-4 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-4 sm:mb-6"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.4 + i * 0.08 }}
               >
-                <motion.div 
-                  className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center mt-0.5 sm:mt-0"
-                  whileHover={{ scale: 1.2, rotate: 15 }}
-                  whileTap={{ scale: 0.9 }}
+                Inversión Exclusiva
+              </motion.span>
+              <motion.h2
+                className="font-serif text-3xl sm:text-4xl md:text-5xl text-white mb-4 sm:mb-6 leading-tight"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+              >
+                Inversión en su{" "}
+                <span className="text-amber-400 italic">legado digital</span>
+              </motion.h2>
+            </div>
+          </FadeInUp>
+
+          <FadeInUp delay={0.2}>
+            <motion.div
+              className="relative bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-amber-950/20 border border-amber-500/20 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 overflow-hidden mx-2 sm:mx-0"
+              initial={{ opacity: 0, scale: 0.98 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ borderColor: "rgba(217, 119, 6, 0.4)" }}
+              transition={{ duration: 0.5 }}
+            >
+              {/* Borde animado con gradiente (desactivado en móvil para performance) */}
+              <motion.div
+                className="hidden sm:block absolute inset-0 rounded-3xl"
+                animate={{
+                  background: [
+                    "linear-gradient(45deg, transparent, rgba(217,119,6,0.1), transparent)",
+                    "linear-gradient(135deg, transparent, rgba(217,119,6,0.1), transparent)",
+                    "linear-gradient(225deg, transparent, rgba(217,119,6,0.1), transparent)",
+                    "linear-gradient(315deg, transparent, rgba(217,119,6,0.1), transparent)",
+                    "linear-gradient(45deg, transparent, rgba(217,119,6,0.1), transparent)"
+                  ]
+                }}
+                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              />
+
+              {/* Badge "Black Label" - Posicionamiento responsive */}
+              <div className="absolute -top-3 sm:-top-4 left-1/2 sm:left-auto sm:right-6 -translate-x-1/2 sm:translate-x-0 z-20">
+                <br />
+                <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 text-[10px] sm:text-xs font-bold tracking-wide whitespace-nowrap shadow-lg shadow-amber-900/30">
+                  <Star className="w-3 h-3 flex-shrink-0" />
+                  WEB PARA ABOGADOS
+                </span>
+              </div>
+
+              <div className="relative z-10">
+                <p className="text-slate-400 uppercase tracking-widest text-[10px] sm:text-sm mb-5 sm:mb-6 text-center font-medium">
+                  Paquete Estudio Jurídico Premium
+                </p>
+
+                {/* Precio - Tipografía fluida con clamp */}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mb-7 sm:mb-8">
+                  <motion.span
+                    className="font-serif font-bold text-white"
+                    style={{
+                      fontSize: "clamp(2.5rem, 8vw, 4.5rem)",
+                      lineHeight: "1"
+                    }}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
+                  >
+                    $120.000
+                  </motion.span>
+                  <span className="text-slate-500 text-sm sm:text-lg font-medium">/ pago único</span>
+                </div>
+
+                {/* Features - Optimizado para móvil */}
+                <ul className="text-left space-y-3.5 sm:space-y-4 max-w-md mx-auto mb-8 sm:mb-10 px-1">
+                  {[
+                    "Diseño Web 100% a Medida (Cero plantillas)",
+                    "Integración Premium con WhatsApp Business",
+                    "Sección de Áreas de Práctica con SEO",
+                    "Optimización para Google Maps & Local Pack",
+                    "Entrega Express en 48 Horas Hábiles",
+                    "Soporte Prioritario Post-Entrega"
+                  ].map((feature, i) => (
+                    <motion.li
+                      key={i}
+                      className="flex items-start sm:items-center gap-3 sm:gap-4 text-slate-300 text-sm sm:text-base"
+                      initial={{ opacity: 0, x: -15 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.4 + i * 0.08 }}
+                    >
+                      <motion.div
+                        className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center mt-0.5 sm:mt-0"
+                        whileHover={{ scale: 1.2, rotate: 15 }}
+                        whileTap={{ scale: 0.9 }}
+                      >
+                        <Check className="w-3 h-3 sm:w-4 sm:h-4 text-slate-950" />
+                      </motion.div>
+                      <span className="leading-snug sm:leading-normal">{feature}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+
+                {/* CTA - Área de toque optimizada para móvil */}
+                <MagneticButton
+                  href="#contacto-black-label"
+                  className="group w-full bg-white text-slate-950 font-bold py-4 sm:py-5 rounded-xl hover:bg-slate-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-xl shadow-black/20 min-h-[52px] sm:min-h-[60px] active:scale-[0.98]"
                 >
-                  <Check className="w-3 h-3 sm:w-4 sm:h-4 text-slate-950" />
-                </motion.div>
-                <span className="leading-snug sm:leading-normal">{feature}</span>
-              </motion.li>
-            ))}
-          </ul>
+                  <span className="text-sm sm:text-base">Reservar mi Diseño</span>
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1" />
+                </MagneticButton>
 
-          {/* CTA - Área de toque optimizada para móvil */}
-          <MagneticButton
-            href="#contacto-black-label"
-            className="group w-full bg-white text-slate-950 font-bold py-4 sm:py-5 rounded-xl hover:bg-slate-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-xl shadow-black/20 min-h-[52px] sm:min-h-[60px] active:scale-[0.98]"
-          >
-            <span className="text-sm sm:text-base">Reservar mi Diseño</span>
-            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1" />
-          </MagneticButton>
-          
-          <p className="mt-5 sm:mt-6 text-[10px] sm:text-xs text-center text-slate-500 leading-relaxed">
-            <ShieldCheck className="w-3 h-3 inline mr-1 flex-shrink-0" />
-            Garantía de satisfacción o reembolso del 100%
-          </p>
+                <p className="mt-5 sm:mt-6 text-[10px] sm:text-xs text-center text-slate-500 leading-relaxed">
+                  <ShieldCheck className="w-3 h-3 inline mr-1 flex-shrink-0" />
+                  Garantía de satisfacción o reembolso del 100%
+                </p>
+              </div>
+            </motion.div>
+          </FadeInUp>
         </div>
-      </motion.div>
-    </FadeInUp>
-  </div>
-</section>
-
-      {/* 📝 FORMULARIO - EXPERIENCIA DE CONCIERGE */}
-      <section 
+      </section>
+      {/* 📝 FORMULARIO - EXPERIENCIA DE CONCIERGE (Mobile Perfect) */}
+      <section
         ref={contactoRef}
         id="contacto-black-label"
-        className="py-32 px-6 relative"
+        className="py-16 sm:py-20 md:py-32 px-4 sm:px-6 relative"
       >
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950" />
-        
-        <div className="relative max-w-2xl mx-auto px-6">
+
+        <div className="relative max-w-2xl mx-auto">
           <FadeInUp>
-            <motion.div 
-              className="bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950/90 p-10 md:p-14 rounded-3xl border border-white/10 shadow-2xl shadow-black/40 relative overflow-hidden"
+            <motion.div
+              className="bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950/90 p-5 sm:p-8 md:p-10 lg:p-14 rounded-2xl sm:rounded-3xl border border-white/10 shadow-2xl shadow-black/40 relative overflow-hidden mx-2 sm:mx-0"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.2 }}
             >
               {/* Borde superior dorado */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent" />
-              
-              {/* Decoración de esquina */}
-              <div className="absolute top-6 right-6 w-20 h-20 border border-amber-500/10 rounded-full" />
-              <div className="absolute bottom-6 left-6 w-16 h-16 border border-amber-500/10 rounded-full" />
 
-              <div className="relative z-10 text-center mb-12">
-                <motion.span 
-                  className="inline-block py-1.5 px-5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold tracking-widest uppercase mb-5"
+              {/* Decoración de esquina - Oculta en móvil muy pequeño */}
+              <div className="hidden sm:block absolute top-6 right-6 w-20 h-20 border border-amber-500/10 rounded-full" />
+              <div className="hidden sm:block absolute bottom-6 left-6 w-16 h-16 border border-amber-500/10 rounded-full" />
+
+              {/* Versión móvil de decoración (más sutil) */}
+              <div className="sm:hidden absolute top-4 right-4 w-12 h-12 border border-amber-500/5 rounded-full" />
+
+              <div className="relative z-10 text-center mb-8 sm:mb-12 px-2">
+                <motion.span
+                  className="inline-block py-1.5 px-4 sm:px-5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-4 sm:mb-5"
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                 >
                   Inicio de Expediente Digital
                 </motion.span>
-                <motion.h2 
-                  className="font-serif text-3xl md:text-4xl text-white mb-3"
+                <motion.h2
+                  className="font-serif text-2xl sm:text-3xl md:text-4xl text-white mb-2 sm:mb-3 leading-tight"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 }}
                 >
-                  Solicitud de Diseño <span className="text-amber-400">para tu web</span>
+                  Solicitud de Diseño{" "}
+                  <span className="text-amber-400">para tu web</span>
                 </motion.h2>
-                <motion.p 
-                  className="text-slate-500 text-sm"
+                <motion.p
+                  className="text-slate-500 text-xs sm:text-sm px-2"
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
@@ -865,30 +869,88 @@ _Interesado en el diseño Black Label de $120.000 ARS._
                 </motion.p>
               </div>
 
-              <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-6">
+              <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-4 sm:gap-6">
                 {[
-                  { name: 'nombre', label: 'Nombre del Estudio / Abogado', placeholder: 'Ej. Estudio Rodríguez & Asociados', type: 'text' },
+                  { name: 'nombre', label: 'Nombre del Estudio / Abogado', placeholder: 'Ej. Estudio Rodríguez & Asociados', type: 'text', grid: 'full' },
                   { name: 'ciudad', label: 'Ciudad', placeholder: 'Ej. Buenos Aires', type: 'text', grid: 'half' },
                   { name: 'telefono', label: 'Teléfono', placeholder: '+54 9 11...', type: 'tel', grid: 'half' },
-                  { name: 'especialidad', label: 'Especialidad Principal', placeholder: 'Ej. Derecho Civil, Penal, Corporativo...', type: 'text' }
+                  { name: 'especialidad', label: 'Especialidad Principal', placeholder: 'Ej. Derecho Civil, Penal...', type: 'text', grid: 'full' }
                 ].map((field, idx) => (
                   <FadeInUp key={field.name} delay={0.3 + idx * 0.1}>
-                    <div className={field.grid === 'half' ? 'grid grid-cols-2 gap-4' : ''}>
-                      <div className={`space-y-2 ${field.grid === 'half' ? 'col-span-1' : ''}`}>
-                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                          {field.label}
-                        </label>
-                        <motion.input
-                          type={field.type}
-                          name={field.name}
-                          required
-                          value={formData[field.name as keyof typeof formData]}
-                          onChange={handleChange}
-                          className="w-full bg-slate-950/50 border border-slate-700/50 p-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600"
-                          placeholder={field.placeholder}
-                          whileFocus={{ scale: 1.01, borderColor: "rgba(217, 119, 6, 0.6)" }}
-                        />
-                      </div>
+                    <div className={field.grid === 'half' ? 'grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4' : 'space-y-2'}>
+                      {/* Campo nombre (full width) */}
+                      {field.grid === 'full' && (
+                        <div className="space-y-2">
+                          <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
+                            {field.label}
+                          </label>
+                          <input
+                            type={field.type}
+                            name={field.name}
+                            required
+                            value={formData[field.name as keyof typeof formData]}
+                            onChange={handleChange}
+                            className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
+                            placeholder={field.placeholder}
+                            style={{ fontSize: '16px' }} // Previene zoom en iOS
+                          />
+                        </div>
+                      )}
+
+                      {/* Campos mitad (ciudad y teléfono) */}
+                      {field.grid === 'half' && field.name === 'ciudad' && (
+                        <>
+                          <div className="space-y-2">
+                            <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
+                              Ciudad
+                            </label>
+                            <input
+                              type="text"
+                              name="ciudad"
+                              required
+                              value={formData.ciudad}
+                              onChange={handleChange}
+                              className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
+                              placeholder="Ej. Buenos Aires"
+                              style={{ fontSize: '16px' }}
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
+                              Teléfono
+                            </label>
+                            <input
+                              type="tel"
+                              name="telefono"
+                              required
+                              value={formData.telefono}
+                              onChange={handleChange}
+                              className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
+                              placeholder="+54 9 11..."
+                              style={{ fontSize: '16px' }}
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      {/* Campo especialidad (full width) */}
+                      {field.grid === 'full' && field.name === 'especialidad' && (
+                        <div className="space-y-2">
+                          <label className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider text-left block">
+                            {field.label}
+                          </label>
+                          <input
+                            type={field.type}
+                            name="especialidad"
+                            required
+                            value={formData.especialidad}
+                            onChange={handleChange}
+                            className="w-full bg-slate-950/50 border border-slate-700/50 px-4 py-3.5 sm:py-4 rounded-xl focus:outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 transition-all text-white placeholder-slate-600 text-sm sm:text-base min-h-[48px] sm:min-h-[52px]"
+                            placeholder="Ej. Derecho Civil, Penal..."
+                            style={{ fontSize: '16px' }}
+                          />
+                        </div>
+                      )}
                     </div>
                   </FadeInUp>
                 ))}
@@ -897,36 +959,36 @@ _Interesado en el diseño Black Label de $120.000 ARS._
                   <motion.button
                     type="submit"
                     disabled={loading}
-                    className="mt-4 w-full bg-gradient-to-r from-amber-600 to-amber-500 text-white font-serif text-lg py-5 rounded-xl hover:from-amber-500 hover:to-amber-400 transition-all duration-500 shadow-xl shadow-amber-900/30 disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-3"
+                    className="mt-2 sm:mt-4 w-full bg-gradient-to-r from-amber-600 to-amber-500 text-white font-serif text-base sm:text-lg py-4 sm:py-5 rounded-xl hover:from-amber-500 hover:to-amber-400 transition-all duration-500 shadow-xl shadow-amber-900/30 disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2 sm:gap-3 min-h-[52px] sm:min-h-[60px] active:scale-[0.98]"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
                     {loading ? (
                       <>
-                        <motion.span 
+                        <motion.span
                           className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
                           animate={{ rotate: 360 }}
                           transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                         />
-                        <span>Procesando Solicitud...</span>
+                        <span className="text-sm sm:text-base">Procesando Solicitud...</span>
                       </>
                     ) : (
                       <>
-                        <span>Enviar Solicitud para tu web</span>
-                        <ArrowRight className="w-5 h-5" />
+                        <span className="text-sm sm:text-base">Enviar Solicitud para tu web</span>
+                        <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
                       </>
                     )}
                   </motion.button>
                 </FadeInUp>
-                
-                <motion.p 
-                  className="text-xs text-center text-slate-600 mt-4"
+
+                <motion.p
+                  className="text-[10px] sm:text-xs text-center text-slate-600 mt-3 sm:mt-4 px-4 leading-relaxed"
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.8 }}
                 >
-                  <ShieldCheck className="w-3 h-3 inline mr-1" />
+                  <ShieldCheck className="w-3 h-3 inline mr-1 flex-shrink-0" />
                   Al enviar, se abrirá WhatsApp para confirmar los detalles con nuestro equipo de concierge.
                 </motion.p>
               </form>
@@ -945,22 +1007,22 @@ _Interesado en el diseño Black Label de $120.000 ARS._
               </p>
               <p className="text-slate-500 text-sm">Diseño Web para Abogados</p>
             </div>
-            
+
             <div className="flex items-center gap-6 text-slate-500 text-sm">
-              <a href="https://www.tumarca.ar" 
-              target="_blank"
-              rel="noopener noreferrer"
-               className="hover:text-amber-400 transition-colors">www.tumarca.ar</a>
+              <a href="https://www.tumarca.ar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-amber-400 transition-colors">www.tumarca.ar</a>
             </div>
           </div>
-          
+
           <div className="mt-10 pt-8 border-t border-slate-800/50 text-center">
             <p className="text-slate-600 text-xs">
               © {new Date().getFullYear()}
-              <a href="https://www.tumarca.ar" 
-              target="_blank"
-              rel="noopener noreferrer"
-               className="hover:text-amber-400 transition-colors">www.tumarca.ar</a>
+              <a href="https://www.tumarca.ar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-amber-400 transition-colors">www.tumarca.ar</a>
               <br className="md:hidden" /> Diseñado para estudios que exigen excelencia.
             </p>
           </div>

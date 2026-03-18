@@ -135,3 +135,47 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   INPUTS MOBILE OPTIMIZED
+   ========================================= */
+
+/* Prevenir zoom automático en iOS al hacer focus en inputs */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Mejorar experiencia táctil */
+@media (pointer: coarse) {
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  button[type="submit"] {
+    min-height: 48px; /* Estándar de accesibilidad */
+  }
+}
+
+/* Quitar estilos nativos feos en móvil */
+input:focus,
+button:focus {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+/* Dark mode nativo para inputs */
+input {
+  color-scheme: dark;
+}
+
+/* Autocomplete styling */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0px 1000px #020617 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
