@@ -760,7 +760,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
                     viewport={{ once: true }}
                     transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
                   >
-                    $120.000
+                    $160.000
                   </motion.span>
                   <span className="text-slate-500 text-sm sm:text-lg font-medium">/ pago único</span>
                 </div>
