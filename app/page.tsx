@@ -468,8 +468,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         />
 
-        {/* Visit Tracker */}
-        <VisitTracker pageName="home-web-para-abogados" />
+      <VisitTracker pageName="home-web-para-abogados" showCTA={true} />
 
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}

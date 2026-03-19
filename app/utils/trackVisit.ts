@@ -19,6 +19,7 @@ export function getOrCreateVisitorId(): string {
   return id;
 }
 
+
 export async function trackVisit(pageName: string) {
   // ✅ Verifica si ya registró visita HOY para esta página
   const visitKey = `visited_${pageName}_${new Date().toISOString().slice(0, 10)}`;
