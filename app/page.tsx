@@ -1000,7 +1000,6 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
           </FadeInUp>
         </div>
       </section>
-
       {/* 🏛️ FOOTER DE ÉLITE */}
       <footer className="relative bg-slate-950 border-t border-slate-800/50 py-16">
         <div className="max-w-6xl mx-auto px-6">
@@ -1013,21 +1012,43 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
             </div>
 
             <div className="flex items-center gap-6 text-slate-500 text-sm">
-              <a href="https://www.tumarca.ar"
+              <a
+                href="https://www.tumarca.ar"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-amber-400 transition-colors">www.tumarca.ar</a>
+                className="hover:text-amber-400 transition-colors">
+                www.tumarca.ar
+              </a>
             </div>
+          </div>
+
+          <div className="mt-6 text-center">
+            <a
+              href="https://www.tumarca.ar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-amber-400/90 hover:text-amber-300 text-xs font-medium transition-colors">
+              <span>✦</span>
+              ¿Necesitás una web como esta para tu estudio?
+              <span className="underline decoration-amber-400/30">Trabajemos juntos</span>
+            </a>
           </div>
 
           <div className="mt-10 pt-8 border-t border-slate-800/50 text-center">
             <p className="text-slate-600 text-xs">
-              © {new Date().getFullYear()}
-              <a href="https://www.tumarca.ar"
+              © {new Date().getFullYear()}{' '}
+              <a
+                href="https://www.tumarca.ar"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-amber-400 transition-colors">www.tumarca.ar</a>
-              <br className="md:hidden" /> Diseñado para estudios que exigen excelencia.
+                className="hover:text-amber-400 transition-colors">
+                Tu Marca AR
+              </a>
+              <span className="mx-1 text-slate-700">•</span>
+              <span className="text-slate-500">
+                Desarrollado por nuestra agencia para estudios que exigen excelencia.
+              </span>
+              <br className="md:hidden" />
             </p>
           </div>
         </div>
