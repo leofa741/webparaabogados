@@ -1,6 +1,6 @@
+// app/api/visits/route.ts
 import { connectDB } from "@/lib/db";
 import Visit from "@/models/Visit";
-
 
 function todayStr() {
   const d = new Date();
@@ -13,17 +13,42 @@ export async function POST(req: Request) {
 
     const body = await req.json().catch(() => ({}));
     const pageName = body.pageName || "unknown";
+    const visitorId = body.visitorId; // ✅ Recibimos el ID del cliente
     const date = todayStr();
 
+    let alreadyCounted = false;
 
+    if (visitorId) {
+      // ✅ Verifica si este visitorId ya fue contado para esta página+fecha
+      const existing = await Visit.findOne({ 
+        date, 
+        page: pageName, 
+        visitorIds: visitorId 
+      });
+      
+      if (existing) {
+        alreadyCounted = true;
+      } else {
+        // ✅ Agrega el visitorId y incrementa el contador en una sola operación
+        await Visit.findOneAndUpdate(
+          { date, page: pageName },
+          { 
+            $inc: { count: 1 },
+            $addToSet: { visitorIds: visitorId } // ✅ Evita duplicados
+          },
+          { upsert: true, new: true }
+        );
+      }
+    } else {
+      // ✅ Fallback: cuenta sin validar visitorId (menos preciso)
+      await Visit.updateOne(
+        { date, page: pageName },
+        { $inc: { count: 1 } },
+        { upsert: true }
+      );
+    }
 
-    await Visit.updateOne(
-      { date, page: pageName },
-      { $inc: { count: 1 } },
-      { upsert: true }
-    );
-
-    // ✅ Optimización: una sola agregación para ambos valores
+    // ✅ Respuesta con flag para que el frontend sepa si fue duplicado
     const [totals, today] = await Promise.all([
       Visit.aggregate([
         { $group: { _id: null, total: { $sum: "$count" } } }
@@ -38,6 +63,7 @@ export async function POST(req: Request) {
       JSON.stringify({
         total: totals[0]?.total || 0,
         today: today[0]?.total || 0,
+        alreadyCounted // ✅ Importante para el frontend
       }),
       { status: 200, headers: { "Content-Type": "application/json" } }
     );
@@ -50,12 +76,12 @@ export async function POST(req: Request) {
   }
 }
 
+// ✅ GET se mantiene igual (solo lectura de métricas)
 export async function GET() {
   try {
     await connectDB();
     const date = todayStr();
 
-    // ✅ Obtiene totales + desglose por página
     const [totals, todayTotal, breakdown] = await Promise.all([
       Visit.aggregate([
         { $group: { _id: null, total: { $sum: "$count" } } }
@@ -67,13 +93,7 @@ export async function GET() {
       Visit.aggregate([
         { $match: { date } },
         { $sort: { count: -1 } },
-        {
-          $project: {
-            _id: 0,
-            page: 1,
-            count: 1
-          }
-        }
+        { $project: { _id: 0, page: 1, count: 1 } }
       ])
     ]);
 
@@ -81,7 +101,7 @@ export async function GET() {
       JSON.stringify({
         total: totals[0]?.total || 0,
         today: todayTotal[0]?.total || 0,
-        breakdown: breakdown // ✅ Nuevo: desglose por página
+        breakdown
       }),
       { status: 200, headers: { "Content-Type": "application/json" } }
     );
