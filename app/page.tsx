@@ -468,7 +468,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         />
 
-      <VisitTracker pageName="home-web-para-abogados" showCTA={true} />
+        <VisitTracker pageName="home-web-para-abogados" showCTA={true} />
 
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
@@ -673,6 +673,77 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
               </FadeInUp>
             ))}
           </div>
+        </div>
+      </section>
+
+
+      <section className="py-24 px-6 relative">
+        <div className="max-w-6xl mx-auto text-center">
+
+          {/* TITULO */}
+          <h2 className="font-serif text-4xl md:text-5xl text-white mb-6">
+            Clientes todos los meses con <span className="text-amber-400">Google Ads</span>
+          </h2>
+
+          {/* SUBTITULO */}
+          <p className="text-slate-400 max-w-2xl mx-auto mb-16 text-lg">
+            No se trata solo de tener una web. Creamos campañas que ponen tu clínica
+            frente a personas que ya están buscando un dentista en tu zona.
+          </p>
+
+          {/* GRID */}
+          <div className="grid md:grid-cols-3 gap-8 text-left">
+
+            {/* ITEM 1 */}
+            <div className="bg-slate-900/70 p-6 rounded-xl border border-slate-800">
+              <h3 className="text-white font-bold text-lg mb-2">
+                🎯 Clientes listos para atender
+              </h3>
+              <p className="text-slate-400 text-sm">
+                Aparecés en Google justo cuando alguien busca tu servicio
+              </p>
+            </div>
+
+            {/* ITEM 2 */}
+            <div className="bg-slate-900/70 p-6 rounded-xl border border-slate-800">
+              <h3 className="text-white font-bold text-lg mb-2">
+                📲 Consultas directas por WhatsApp
+              </h3>
+              <p className="text-slate-400 text-sm">
+                Los clientes te escriben directamente sin formularios complicados.
+              </p>
+            </div>
+
+            {/* ITEM 3 */}
+            <div className="bg-slate-900/70 p-6 rounded-xl border border-slate-800">
+              <h3 className="text-white font-bold text-lg mb-2">
+                📈 Resultados medibles
+              </h3>
+              <p className="text-slate-400 text-sm">
+                Sabés cuántas personas te contactan y cuánto estás ganando.
+              </p>
+            </div>
+
+          </div>
+
+          {/* BLOQUE DIFERENCIAL */}
+          <div className="mt-16 bg-gradient-to-r from-amber-600/20 to-amber-400/10 border border-amber-500/20 rounded-xl p-8">
+            <p className="text-white text-lg">
+              💡 <strong>No vendemos páginas web.</strong><br />
+              Te entregamos un sistema completo para generar clientes todos los meses.
+            </p>
+          </div>
+
+          {/* CTA */}
+          <div className="mt-12">
+            <a
+              href="#contacto-dental-premium"
+              className="inline-block bg-amber-600 hover:bg-amber-500 text-white px-8 py-4 rounded-xl font-semibold transition"
+            >
+              Quiero más clientes
+            </a>
+          </div>
+
         </div>
       </section>
 
