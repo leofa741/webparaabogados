@@ -814,7 +814,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
 
               <div className="relative z-10">
                 <p className="text-slate-400 uppercase tracking-widest text-[10px] sm:text-sm mb-5 sm:mb-6 text-center font-medium">
-                  Paquete Estudio Jurídico Premium
+                 Sistema completo para conseguir pacientes
                 </p>
 
                 {/* Precio - Tipografía fluida con clamp */}
@@ -830,7 +830,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
                     viewport={{ once: true }}
                     transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
                   >
-                    $160.000
+                    $190.000
                   </motion.span>
                   <span className="text-slate-500 text-sm sm:text-lg font-medium">/ pago único</span>
                 </div>
