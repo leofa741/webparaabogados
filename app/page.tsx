@@ -747,6 +747,77 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
         </div>
       </section>
 
+
+      <section className="py-24 px-6 relative">
+  <div className="max-w-6xl mx-auto text-center">
+
+    {/* TITULO */}
+    <h2 className="font-serif text-4xl md:text-5xl text-white mb-6">
+      Tu estudio en el celular de tus clientes 📲
+    </h2>
+
+    {/* SUBTITULO */}
+    <p className="text-slate-400 max-w-2xl mx-auto mb-16 text-lg">
+      Incluimos una app instalable para Android que permite a tus clientes
+      agendar turnos, contactarte y volver más seguido.
+    </p>
+
+    {/* GRID */}
+    <div className="grid md:grid-cols-3 gap-8 text-left">
+
+      {/* ITEM 1 */}
+      <div className="bg-slate-900/70 p-6 rounded-xl border border-slate-800">
+        <h3 className="text-white font-bold text-lg mb-2">
+          📲 Instalación en un clic
+        </h3>
+        <p className="text-slate-400 text-sm">
+          Los clientes pueden instalar tu estudio como app directamente en su celular.
+        </p>
+      </div>
+
+      {/* ITEM 2 */}
+      <div className="bg-slate-900/70 p-6 rounded-xl border border-slate-800">
+        <h3 className="text-white font-bold text-lg mb-2">
+          ⏰ Más turnos y recordatorios
+        </h3>
+        <p className="text-slate-400 text-sm">
+          Aumentá la asistencia con recordatorios y acceso rápido a turnos.
+        </p>
+      </div>
+
+      {/* ITEM 3 */}
+      <div className="bg-slate-900/70 p-6 rounded-xl border border-slate-800">
+        <h3 className="text-white font-bold text-lg mb-2">
+          🔁 clientes recurrentes
+        </h3>
+        <p className="text-slate-400 text-sm">
+          Tu estudio siempre visible en el celular → más visitas repetidas.
+        </p>
+      </div>
+
+    </div>
+
+    {/* BLOQUE DIFERENCIAL */}
+    <div className="mt-16 bg-gradient-to-r from-emerald-600/20 to-emerald-400/10 border border-emerald-500/20 rounded-xl p-8">
+      <p className="text-white text-lg">
+        💡 <strong>No es solo una web.</strong><br />
+        Es una herramienta para que tus clientes vuelvan y recomienden tu estudio
+      </p>
+    </div>
+
+    {/* CTA */}
+    <div className="mt-12">
+      <a
+        href="#contacto-dental-premium"
+        className="inline-block bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded-xl font-semibold transition"
+      >
+        Quiero más clientes
+      </a>
+    </div>
+
+  </div>
+</section>
+
       {/* 💰 PRICING - TARJETA DE LUJO (Mobile Perfect) */}
       <section
         ref={pricingRef}
@@ -765,7 +836,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
-                Inversión Exclusiva
+                Inversión Exclusiva 
               </motion.span>
               <motion.h2
                 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white mb-4 sm:mb-6 leading-tight"
@@ -830,7 +901,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
                     viewport={{ once: true }}
                     transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
                   >
-                    $190.000
+                    $320.000
                   </motion.span>
                   <span className="text-slate-500 text-sm sm:text-lg font-medium">/ pago único</span>
                 </div>
@@ -842,7 +913,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
                     "Integración Premium con WhatsApp Business",
                     "Sección de Áreas de Práctica con SEO",
                     "Optimización para Google Maps & Local Pack",
-                    "Entrega Express en 48 Horas Hábiles",
+                    "Entrega Express en 7 Días Hábiles",
                     "Soporte Prioritario Post-Entrega"
                   ].map((feature, i) => (
                     <motion.li
@@ -883,6 +954,10 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
           </FadeInUp>
         </div>
       </section>
+
+
+
+
       {/* 📝 FORMULARIO - EXPERIENCIA DE CONCIERGE (Mobile Perfect) */}
       <section
         ref={contactoRef}
