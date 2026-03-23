@@ -18,29 +18,33 @@ export async function POST(req: Request) {
 
     let alreadyCounted = false;
 
+
+
     if (visitorId) {
-      // ✅ Verifica si este visitorId ya fue contado para esta página+fecha
-      const existing = await Visit.findOne({ 
-        date, 
-        page: pageName, 
-        visitorIds: visitorId 
-      });
-      
-      if (existing) {
+      // ✅ Intenta actualizar SOLO si el visitorId NO existe aún en el array
+      const updated = await Visit.findOneAndUpdate(
+        {
+          date,
+          page: pageName,
+          visitorIds: { $ne: visitorId } // ← Clave: solo si NO está ya registrado
+        },
+        {
+          $inc: { count: 1 },
+          $addToSet: { visitorIds: visitorId }
+        },
+        {
+          upsert: true,
+          returnDocument: 'after',
+          runValidators: true
+        }
+      );
+
+      // Si no se actualizó nada, es porque ya estaba contado
+      if (!updated) {
         alreadyCounted = true;
-      } else {
-        // ✅ Agrega el visitorId y incrementa el contador en una sola operación
-        await Visit.findOneAndUpdate(
-          { date, page: pageName },
-          { 
-            $inc: { count: 1 },
-            $addToSet: { visitorIds: visitorId } // ✅ Evita duplicados
-          },
-          { upsert: true, new: true }
-        );
       }
     } else {
-      // ✅ Fallback: cuenta sin validar visitorId (menos preciso)
+      // Fallback sin visitorId
       await Visit.updateOne(
         { date, page: pageName },
         { $inc: { count: 1 } },

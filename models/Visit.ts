@@ -11,7 +11,5 @@ const VisitSchema = new mongoose.Schema({
 // ✅ Índice compuesto único: evita documentos duplicados para misma fecha+página
 VisitSchema.index({ date: 1, page: 1 }, { unique: true });
 
-// ✅ Índice en visitorIds para búsquedas rápidas al validar si ya visitó
-VisitSchema.index({ visitorIds: 1 });
 
 export default mongoose.models.Visit || mongoose.model("Visit", VisitSchema);
