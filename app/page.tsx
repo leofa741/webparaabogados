@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { Check, Gavel, ArrowRight, ShieldCheck, Globe, X, Sparkles, Star, TrendingUp, Users } from 'lucide-react';
 import VisitTracker from './components/VisitsTracker';
 import { useSectionTracker } from './components/useSectionTracker';
+import SistemaSection from './components/sistemasection/SistemaSection';
 
 // ==========================================
 // 🍞 TOAST PREMIUM CON ANIMACIONES FRAMER
@@ -567,6 +568,9 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
           <div className="w-px h-12 bg-gradient-to-b from-amber-500/50 to-transparent" />
         </motion.div>
       </motion.section>
+
+
+      <SistemaSection />
 
       {/* 💎 BENEFICIOS - GRID DE LUJO */}
       <section
