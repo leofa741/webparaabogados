@@ -110,7 +110,7 @@ export default function SistemaSection() {
           </h3>
 
           <a
-            href="/contact"
+            href="#contacto-black-label"
             className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-400 to-amber-600 text-black font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/30 transition"
           >
             Quiero este sistema

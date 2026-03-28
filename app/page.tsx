@@ -425,7 +425,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
                   />
                 </div>
                 <span className="hidden md:block font-serif text-lg font-bold tracking-tight text-white">
-                  WEB<span className="text-amber-400">ABOGADOS</span>
+                  <span className="text-amber-400">ABOGADOS</span> ONLINE
                 </span>
               </motion.a>
 
@@ -742,7 +742,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
           {/* CTA */}
           <div className="mt-12">
             <a
-              href="#contacto-dental-premium"
+               href="#contacto-black-label"
               className="inline-block bg-amber-600 hover:bg-amber-500 text-white px-8 py-4 rounded-xl font-semibold transition"
             >
               Quiero más clientes
@@ -813,7 +813,7 @@ _Interesado en el diseño de página web para abogados de $120.000 ARS._
     {/* CTA */}
     <div className="mt-12">
       <a
-        href="#contacto-dental-premium"
+        href="#contacto-black-label"
         className="inline-block bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded-xl font-semibold transition"
       >
         Quiero más clientes
