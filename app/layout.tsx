@@ -7,7 +7,7 @@ import Script from "next/script";
 // Configura Playfair para los títulos
 const playfair = Playfair_Display({ 
   subsets: ['latin'],
-  variable: '--font-playfair', // Creamos una variable CSS
+  variable: '--font-playfair',
 })
 
 // Configura Lato para el texto normal
@@ -16,8 +16,6 @@ const lato = Lato({
   subsets: ['latin'],
   variable: '--font-lato',
 })
-
-
 
 export const metadata: Metadata = {
   title: "Web para Abogados | Diseño de páginas para estudios jurídicos",
@@ -58,32 +56,46 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
+        {/* ✅ Google Analytics 4 (GA4) - G-EK2MHEC8C4 */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-BN6R2GDMJL"
+          id="gtag-ga4"
           strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-EK2MHEC8C4"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-BN6R2GDMJL');
-          `}
-        </Script>
-        
-<Script src="https://www.googletagmanager.com/gtag/js?id=AW-17893506096" strategy="afterInteractive" />
-        <Script id="google-ads" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'AW-17893506096');
-          `}
-        </Script>
+        <Script
+          id="gtag-ga4-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-EK2MHEC8C4');
+            `,
+          }}
+        />
+
+        {/* ✅ Google Ads Tag (gtag.js) - AW-18104982319 */}
+        <Script
+          id="gtag-ads"
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18104982319"
+        />
+        <Script
+          id="gtag-ads-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'AW-18104982319');
+            `,
+          }}
+        />
       </head>
-      <body
-        className={`${playfair.variable} ${lato.variable} antialiased`}
-      >
+      
+      <body className={`${playfair.variable} ${lato.variable} antialiased`}>
         {children}
         <Analytics />
       </body>
