@@ -358,7 +358,7 @@ _Interesado en diseño web premium para abogados._
           <div className="relative max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
             <motion.a href="#" className="flex items-center gap-3" whileHover={{ scale: 1.02 }}>
               <div className="relative">
-                <img src="/logo.png" alt="Logo" className="w-14 h-auto object-contain drop-shadow-2xl" />
+                <img src="/logo-removebg-preview.png" alt="Logo" className="w-14 h-auto object-contain drop-shadow-2xl" />
                 <motion.div className="absolute inset-0 bg-amber-500/30 blur-xl rounded-full -z-10" animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }} transition={{ duration: 3, repeat: Infinity }} />
               </div>
               <span className="hidden md:block font-serif text-lg font-bold text-white">
