@@ -365,6 +365,12 @@ _Interesado en diseño web premium para abogados._
                 <span className="text-amber-400">ABOGADOS</span> ONLINE
               </span>
             </motion.a>
+            <MagneticButton href="/contact" className="group px-6 py-3 rounded-xl border border-amber-500/30 text-amber-300 font-medium hover:text-white transition-all">
+              <span className="flex items-center gap-2">
+                <MessageCircle className="w-4 h-4" />
+              Mandanos un correo
+              </span>
+            </MagneticButton>
             
             <MagneticButton href="https://wa.me/5491141461312" className="group px-6 py-3 rounded-xl border border-amber-500/30 text-amber-300 font-medium hover:text-white transition-all">
               <span className="flex items-center gap-2">
