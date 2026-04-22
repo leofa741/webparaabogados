@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, Variants } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform, Variants, MotionProps } from 'framer-motion';
 import { 
   Check, ShieldCheck, X, Sparkles, ArrowRight, Phone, Mail, MessageCircle, 
   Zap, Clock, Award, Linkedin, Instagram, Globe, ChevronLeft 
@@ -18,7 +18,7 @@ declare global {
 }
 
 // ==========================================
-// 🍞 TOAST PREMIUM CON ANIMACIONESffdhgfddh
+// 🍞 TOAST PREMIUM CON ANIMACIONES
 // ==========================================
 interface ToastProps {
   message: string;
@@ -38,7 +38,7 @@ const PremiumToast: React.FC<ToastProps> = ({ message, type, onClose }) => {
       opacity: 1, 
       x: 0, 
       scale: 1, 
-      transition: { type: "spring", stiffness: 300, damping: 25 }
+      transition: { type: "spring" as const, stiffness: 300, damping: 25 }
     },
     exit: { 
       opacity: 0, 
@@ -196,16 +196,27 @@ const GoldParticles = () => {
 };
 
 // ==========================================
-// 🧲 BOTÓN MAGNÉTICO PREMIUM
+// 🧲 BOTÓN MAGNÉTICO PREMIUM (CORREGIDO)
 // ==========================================
-const MagneticButton: React.FC<{ 
-  children: React.ReactNode; 
-  href?: string; 
-  className?: string; 
+interface MagneticButtonProps {
+  children: React.ReactNode;
+  href?: string;
+  className?: string;
   onClick?: () => void;
   type?: 'button' | 'link';
   disabled?: boolean;
-}> = ({ children, href = '#', className = '', onClick, type = 'link', disabled = false }) => {
+  target?: string;
+}
+
+const MagneticButton: React.FC<MagneticButtonProps> = ({ 
+  children, 
+  href = '#', 
+  className = '', 
+  onClick, 
+  type = 'link', 
+  disabled = false,
+  target
+}) => {
   const ref = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
@@ -220,27 +231,53 @@ const MagneticButton: React.FC<{
 
   const handleMouseLeave = () => setPosition({ x: 0, y: 0 });
 
-  const commonProps = {
-    ref,
-    className: `relative inline-flex items-center justify-center gap-2 overflow-hidden ${className} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`,
-    style: { x: position.x, y: position.y },
+  // ✅ TRANSICIÓN CON TIPOS LITERALES (as const) - SOLUCIÓN DE TIPOS
+  const springTransition = { 
+    type: "spring" as const, 
+    stiffness: 400, 
+    damping: 17 
+  } satisfies NonNullable<MotionProps['transition']>;
+
+  const commonClasses = `relative inline-flex items-center justify-center gap-2 overflow-hidden ${className} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`;
+  const commonStyle = { x: position.x, y: position.y };
+  const commonHandlers = {
     onMouseMove: handleMouse,
     onMouseLeave: handleMouseLeave,
-    whileHover: disabled ? {} : { scale: 1.02 },
-    whileTap: disabled ? {} : { scale: 0.98 },
-    transition: { type: "spring", stiffness: 400, damping: 17 }
+  };
+  const commonAnimations = {
+    whileHover: disabled ? undefined : { scale: 1.02 },
+    whileTap: disabled ? undefined : { scale: 0.98 },
+    transition: springTransition,
   };
 
   if (type === 'button') {
     return (
-      <motion.button {...commonProps} onClick={onClick} disabled={disabled}>
+      <motion.button
+        ref={ref as React.RefObject<HTMLButtonElement>}
+        className={commonClasses}
+        style={commonStyle}
+        {...commonHandlers}
+        {...commonAnimations}
+        onClick={onClick}
+        disabled={disabled}
+      >
         {children}
       </motion.button>
     );
   }
 
   return (
-    <motion.a {...commonProps} href={href} onClick={onClick}>
+    <motion.a
+      ref={ref as React.RefObject<HTMLAnchorElement>}
+      href={href}
+      target={target}
+      rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+      className={commonClasses}
+      style={commonStyle}
+      {...commonHandlers}
+      {...commonAnimations}
+      onClick={onClick}
+    >
       {children}
     </motion.a>
   );
@@ -411,7 +448,7 @@ _Interesado en diseño web premium para abogados._
         style={{ y: headerY, opacity: headerOpacity }}
         initial={{ y: -100 }} 
         animate={{ y: 0 }} 
-        transition={{ type: "spring", stiffness: 100 }}
+        transition={{ type: "spring" as const, stiffness: 100 }}
       >
         <div className="relative mx-4 mt-4 rounded-2xl border border-white/10 bg-slate-950/80 backdrop-blur-2xl shadow-2xl">
           <div className="absolute -inset-px rounded-2xl bg-gradient-to-r from-transparent via-amber-500/10 to-transparent opacity-50" />
@@ -816,7 +853,7 @@ _Interesado en diseño web premium para abogados._
                   key={i} 
                   className="flex items-center justify-center gap-2.5 bg-slate-900/30 backdrop-blur-sm px-4 py-3 rounded-xl border border-white/5"
                   whileHover={{ scale: 1.03, borderColor: "rgba(217,119,6,0.4)" }} 
-                  transition={{ type: "spring", stiffness: 400 }}
+                  transition={{ type: "spring" as const, stiffness: 400 }}
                 >
                   <span className="text-amber-400">{item.icon}</span>
                   <span className="text-sm font-medium text-slate-300">{item.text}</span>
